@@ -1,0 +1,126 @@
+@import url('https://fonts.googleapis.com/css2?family=VT323&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-mono: 'VT323', monospace;
+  --color-cyan: #00ffff;
+  --color-magenta: #ff00ff;
+}
+
+body {
+  background-color: #050505;
+  color: var(--color-cyan);
+  font-family: 'VT323', monospace;
+  overflow: hidden;
+  margin: 0;
+  padding: 0;
+}
+
+.glitch-container {
+  position: relative;
+}
+
+.glitch-text {
+  position: relative;
+  display: inline-block;
+  font-weight: bold;
+}
+
+.glitch-text::before,
+.glitch-text::after {
+  content: attr(data-text);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: #050505;
+}
+
+.glitch-text::before {
+  left: 2px;
+  text-shadow: -2px 0 var(--color-magenta);
+  clip: rect(24px, 550px, 90px, 0);
+  animation: glitch-anim-2 3s infinite linear alternate-reverse;
+}
+
+.glitch-text::after {
+  left: -2px;
+  text-shadow: -2px 0 var(--color-cyan);
+  clip: rect(85px, 550px, 140px, 0);
+  animation: glitch-anim 2.5s infinite linear alternate-reverse;
+}
+
+@keyframes glitch-anim {
+  0% { clip: rect(14px, 9999px, 12px, 0); }
+  20% { clip: rect(85px, 9999px, 92px, 0); }
+  40% { clip: rect(140px, 9999px, 14px, 0); }
+  60% { clip: rect(24px, 9999px, 98px, 0); }
+  80% { clip: rect(120px, 9999px, 10px, 0); }
+  100% { clip: rect(90px, 9999px, 85px, 0); }
+}
+
+@keyframes glitch-anim-2 {
+  0% { clip: rect(65px, 9999px, 100px, 0); }
+  20% { clip: rect(10px, 9999px, 45px, 0); }
+  40% { clip: rect(90px, 9999px, 15px, 0); }
+  60% { clip: rect(35px, 9999px, 80px, 0); }
+  80% { clip: rect(110px, 9999px, 20px, 0); }
+  100% { clip: rect(5px, 9999px, 60px, 0); }
+}
+
+.scanlines {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0),
+    rgba(255, 255, 255, 0) 50%,
+    rgba(0, 0, 0, 0.2) 50%,
+    rgba(0, 0, 0, 0.2)
+  );
+  background-size: 100% 4px;
+  pointer-events: none;
+  z-index: 50;
+}
+
+.crt-flicker {
+  animation: flicker 0.15s infinite;
+  pointer-events: none;
+}
+
+@keyframes flicker {
+  0% { opacity: 0.95; }
+  50% { opacity: 0.85; }
+  100% { opacity: 0.95; }
+}
+
+.border-glitch {
+  border: 2px solid var(--color-cyan);
+  box-shadow: 4px 4px 0 var(--color-magenta), -2px -2px 0 var(--color-cyan);
+}
+
+.snake-head {
+  background-color: var(--color-cyan);
+  box-shadow: 0 0 10px var(--color-cyan);
+}
+
+.snake-body {
+  background-color: var(--color-magenta);
+  box-shadow: 0 0 5px var(--color-magenta);
+  opacity: 0.8;
+}
+
+.food-node {
+  background-color: #ffff00;
+  box-shadow: 0 0 15px #ffff00;
+  animation: pulse 0.5s infinite alternate;
+}
+
+@keyframes pulse {
+  from { transform: scale(0.8); opacity: 0.8; }
+  to { transform: scale(1.2); opacity: 1; }
+}

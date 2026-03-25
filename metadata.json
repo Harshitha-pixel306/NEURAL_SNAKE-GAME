@@ -1,0 +1,5 @@
+{
+  "name": "NEURAL_SNAKE_OS",
+  "description": "Glitch-art Snake game with integrated audio playback.",
+  "requestFramePermissions": []
+}
